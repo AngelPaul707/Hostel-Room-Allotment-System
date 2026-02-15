@@ -1,17 +1,28 @@
 
+import dao.AdminDAO;
+import dao.HostelDAO;
 import models.Admin;
+import models.Hostel;
+import ui.MainUI;
+import utils.DatabaseInitializer;
+
 
 public class Main {
 
     public static void main(String[] args) {
 
+        new MainUI();
 
-        Admin admin2 = new Admin("aaron", "12345", "Aaron", "hostel warden", "123456789", "deijdajh");
+        DatabaseInitializer.initializeDatabase();
+        HostelDAO hostelDAO = new HostelDAO();
+        Hostel hostel = new Hostel("Adams House","Boys",12,5,540,"H001");
+        hostelDAO.addHostel(hostel);
+        AdminDAO adminDAO = new AdminDAO();
+        Admin a = new Admin("admin234","123456","Jayachandran","Warden","9645372822","H001");
+        adminDAO.signup(a);
 
-        System.out.println(admin2.getUsername());
-        admin2.setUsername("Nandana");
-        System.out.println(admin2.getUsername());
+        //all these are initailasation code for the project db
+
 
     }
-
 }
